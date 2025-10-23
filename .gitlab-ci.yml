@@ -22,6 +22,9 @@ variables:
     -DinstallAtEnd=true
     -DdeployAtEnd=true  
 
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+
 java-build:
   # select the most appropriate image for your project
   image: maven:3.9.11-sapmachine-21
@@ -42,6 +45,10 @@ java-build:
     expire_in: 1 week
 
 docker-package:
+    image: docker:24.0.5
+    services:
+        - name: docker:dind
+          alias: docker-host
     tags:
         - docker
     before_script:
