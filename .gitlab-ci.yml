@@ -42,9 +42,13 @@ java-build:
     expire_in: 1 week
 
 docker-package:
+    variables:
+      DOCKER_TLS_CERTDIR: "/certs"
     image: docker:24.0.5
     services:
         - docker:24.0.5-dind
+    tags:
+        - tls-docker-runner
     stage: package
     cache:
         key: "maven-$CI_COMMIT_REF_SLUG"
