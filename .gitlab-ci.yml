@@ -23,7 +23,7 @@ variables:
 
 java-build:
   # select the most appropriate image for your project
-  image: maven:3.8-openjdk-21
+  image: maven:3.9.11-sapmachine-21
   stage: build
   # Cache downloaded dependencies and plugins between builds.
   # The key here separates one cache per branch/tag ($CI_COMMIT_REF_SLUG)
@@ -32,7 +32,7 @@ java-build:
     paths:
       - .m2/repository
   script:
-    - mvn $MAVEN_CLI_OPTS package -DskipTests=true
+    - mvn $MAVEN_CLI_OPTS -DskipTests=true compile assembly:single
   artifacts:
     name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
     paths:
