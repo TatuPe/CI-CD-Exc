@@ -51,14 +51,14 @@ docker-package:
         - docker
     variables:
         DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
-    before_script:
-        - docker info
     stage: package
     cache:
         key: "maven-$CI_COMMIT_REF_SLUG"
         paths:
         - .m2/repository
     script:
+        - ls
+        - tree
         - docker build -t exercise .
         - docker image save -o exercise.tar exercise
     artifacts:
