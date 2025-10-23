@@ -32,6 +32,7 @@ java-build:
     paths:
       - .m2/repository
   script:
+    - cd app
     - mvn $MAVEN_CLI_OPTS -DskipTests=true compile assembly:single
   artifacts:
     name: "Maven artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
