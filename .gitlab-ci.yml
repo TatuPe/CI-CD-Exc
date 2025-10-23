@@ -48,7 +48,7 @@ docker-package:
     services:
         - docker:24.0.5-dind
     tags:
-        - tls-docker-runner
+        - docker
     stage: package
     cache:
         key: "maven-$CI_COMMIT_REF_SLUG"
