@@ -1,5 +1,6 @@
 stages:
   - build
+  - package
 
 variables:
   # This will suppress any download for dependencies and plugins or upload messages which would clutter the console log.
@@ -39,3 +40,18 @@ java-build:
     paths:
       - "app/target/*.jar"
     expire_in: 1 week
+
+docker-package:
+    stage: package
+    cache:
+        key: "maven-$CI_COMMIT_REF_SLUG"
+        paths:
+        - .m2/repository
+    script:
+        - docker build -t exercise .
+        - docker image save -o exercise.tar exercise
+    artifacts:
+        name: "Docker image from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
+        paths:
+        - "*.tar"
+        expire_in: 1 week
