@@ -22,8 +22,6 @@ variables:
     -DinstallAtEnd=true
     -DdeployAtEnd=true  
 
-    DOCKER_TLS_CERTDIR: "/certs"
-    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
 
 java-build:
   # select the most appropriate image for your project
@@ -51,6 +49,8 @@ docker-package:
           alias: docker-host
     tags:
         - docker
+    variables:
+        DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
     before_script:
         - docker info
     stage: package
