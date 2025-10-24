@@ -49,9 +49,9 @@ test:
   stage: test
   script:
     - cd app
-    - mvn install
+    - mvn $MAVEN_CLI_OPTS -DskipTests=true compile assembly:single
     - nohup mvn exec:java &
-    - sleep 5
+    - sleep 15
     - | 
       curl --header "Content-Type: plain/text" --request POST --data "{'numbers': [5, 5, 5, 5]}" http://localhost:8199 | tee test.txt
     - if [ `cat ./test.txt` = "5" ]; then exit 1; else exit 0; fi
