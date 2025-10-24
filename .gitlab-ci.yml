@@ -102,7 +102,12 @@ trivy-scan:
   image: 
     name: aquasec/trivy:0.67.2
     entrypoint: [""]
+  tags:
+    - docker
+  variables:
+    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
   stage: scan
   script:
+    - docker load --input exercise.tar
     - trivy image --exit-code 1 --severity HIGH,CRITICAL exercise
   allow_failure: true
