@@ -1,5 +1,6 @@
 stages:
   - build
+  - test
   - package
   - smoke
 
@@ -42,6 +43,17 @@ java-build:
     paths:
       - "app/target/*.jar"
     expire_in: 1 week
+
+test:
+  image: maven:3.9.11-sapmachine-21
+  stage: test
+  script:
+    - cd app
+    - nohup mvn exec:java &
+    - sleep 5
+    - | 
+      curl --header "Content-Type: plain/text" --request POST --data "{'numbers': [5, 5, 5, 5]}" http://localhost:8199 | tee test.txt
+    - if [ `cat ./test.txt` = "5" ]; then exit 1; else exit 0; fi
 
 docker-package:
   image: docker:24.0.5
