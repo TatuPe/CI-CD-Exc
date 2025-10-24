@@ -108,6 +108,5 @@ trivy-scan:
     DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
   stage: scan
   script:
-    - docker load --input exercise.tar
     - trivy image --exit-code 1 --severity HIGH,CRITICAL exercise
   allow_failure: true
