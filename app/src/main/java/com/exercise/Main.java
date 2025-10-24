@@ -28,9 +28,10 @@ public class Main {
             if (request.equals("POST")) {
                 String rString = readRequestBody(exchange.getRequestBody());
 
-                System.out.println("Average of numbers: " + countNumbers(rString));
+                int avg = countNumbers(rString);
+                System.out.println("Average of numbers: " + avg);
 
-                String payload = "String";
+                String payload = String.format("%d", avg);
                 body = payload.getBytes(StandardCharsets.UTF_8);
                 exchange.sendResponseHeaders(200, body.length);
             }

@@ -43,26 +43,41 @@ java-build:
     expire_in: 1 week
 
 docker-package:
-    image: docker:24.0.5
-    services:
-        - name: docker:dind
-          alias: docker-host
-    tags:
-        - docker
-    variables:
-        DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
-    stage: package
-    cache:
-        key: "maven-$CI_COMMIT_REF_SLUG"
-        paths:
-        - .m2/repository
-    script:
-        - ls
-        - tree
-        - docker build -t exercise .
-        - docker image save -o exercise.tar exercise
-    artifacts:
-        name: "Docker image from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
-        paths:
-        - "*.tar"
-        expire_in: 1 week
+  image: docker:24.0.5
+  services:
+    - name: docker:dind
+      alias: docker-host
+  tags:
+    - docker
+  variables:
+    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+  stage: package
+  cache:
+    key: "maven-$CI_COMMIT_REF_SLUG"
+    paths:
+    - .m2/repository
+  script:
+    - ls
+    - tree
+    - docker build -t exercise .
+    - docker image save -o exercise.tar exercise
+  artifacts:
+    name: "Docker image from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
+    paths:
+    - "*.tar"
+    expire_in: 1 week
+
+smoke-test:
+  image: docker:24.0.5
+  services:
+    - name: docker:dind
+      alias: docker-host
+  tags:
+    - docker
+  variables:
+    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+  stage: smoke
+  script:
+    - docker load --input exercise.tar
+    - docker run --rm -p 8199:8199 exercise
+    - ./test.sh
