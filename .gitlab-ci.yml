@@ -80,5 +80,7 @@ smoke-test:
   stage: smoke
   script:
     - docker load --input exercise.tar
-    - docker run --rm -p 8199:8199 exercise
+    - docker run --name exercise --rm -d -p 8199:8199 exercise
+    - sleep 5
     - ./test.sh
+    - docker stop exercise
