@@ -4,6 +4,7 @@ stages:
   - package
   - smoke
   - scan
+  - deliver
 
 variables:
   # This will suppress any download for dependencies and plugins or upload messages which would clutter the console log.
@@ -113,3 +114,23 @@ trivy-scan:
   script:
     - trivy image --exit-code 1 --severity HIGH,CRITICAL --input exercise.tar
   allow_failure: true
+
+push-harbor:
+  image: docker:24.0.5
+  services:
+    - name: docker:dind
+      alias: docker-host
+  tags:
+    - docker
+  variables:
+    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+  stage: deliver
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "deliver"'
+      when: always
+  script: 
+    - docker load --input exercise.tar
+    # Bad practice login method
+    - docker login --username TatuPesonen --password q2V$&NsaX7Xdmu harbor.treok.eu
+    - docker tag exercise harbor.treok.eu/ex2_tp/exercise_2
+    - docker push harbor.treok.eu/ex2_tp/exercise_2
