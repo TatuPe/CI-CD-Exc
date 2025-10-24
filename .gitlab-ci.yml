@@ -49,6 +49,7 @@ test:
   stage: test
   script:
     - cd app
+    - mvn install
     - nohup mvn exec:java &
     - sleep 5
     - | 
