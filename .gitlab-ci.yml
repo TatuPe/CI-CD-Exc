@@ -3,7 +3,6 @@ stages:
   - test
   - package
   - smoke
-  - scan
 
 variables:
   # This will suppress any download for dependencies and plugins or upload messages which would clutter the console log.
@@ -95,7 +94,7 @@ smoke-test:
   script:
     - docker load --input exercise.tar
     - docker run --name exercise --rm -d -p 8199:8199 exercise
-    - sleep 5
+    - sleep 10
     - docker stop exercise
 
 trivy-scan:
@@ -106,7 +105,8 @@ trivy-scan:
     - docker
   variables:
     DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
-  stage: scan
+  stage: smoke
   script:
+    - sleep 5
     - trivy image --exit-code 1 --severity HIGH,CRITICAL exercise
   allow_failure: true
