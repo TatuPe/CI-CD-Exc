@@ -101,6 +101,9 @@ trivy-scan:
   image: 
     name: aquasec/trivy:0.67.2
     entrypoint: [""]
+  services:
+    - name: docker:dind
+      alias: docker-host
   tags:
     - docker
   variables:
