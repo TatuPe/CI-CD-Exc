@@ -131,6 +131,6 @@ push-harbor:
   script: 
     - docker load --input exercise.tar
     # Bad practice login method
-    - docker login --username TatuPesonen --password q2V$&NsaX7Xdmu harbor.treok.eu
+    - docker login --username TatuPesonen --password q2VNsaX7Xdmu harbor.treok.eu
     - docker tag exercise harbor.treok.eu/ex2_tp/exercise_2
     - docker push harbor.treok.eu/ex2_tp/exercise_2
