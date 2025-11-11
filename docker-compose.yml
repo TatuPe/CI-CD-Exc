@@ -1,0 +1,34 @@
+# Service configuration
+services:
+  service1:
+    build: ./Service1
+    environment:
+      - PORT=8199
+    ports:
+      - "8199:8199"
+    networks:
+      - internal
+
+  service2:
+    build: ./Service2
+    environment:
+      - PORT=3001
+    networks:
+      - internal
+
+  storage:
+    build: ./Storage
+    environment:
+      - PORT=3002
+    networks:
+      - internal
+    volumes:
+      - storage:/data
+
+# Network configuration
+networks:
+  internal:
+
+# Persistent storage
+volumes:
+  storage:
