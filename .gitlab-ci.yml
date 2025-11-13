@@ -2,7 +2,7 @@ stages:
   - build
 
 build:
-  image: docker:24.0.5
+  image: docker:latest
   services:
     - name: docker:dind
       alias: docker-host
