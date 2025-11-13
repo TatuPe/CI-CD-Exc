@@ -50,7 +50,7 @@
       images: true
       networks: true
       volumes: true
-      volume_filters:
+      volumes_filters:
         all: 1
       builder_cache: true
 
