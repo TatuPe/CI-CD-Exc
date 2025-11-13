@@ -50,6 +50,8 @@
       images: true
       networks: true
       volumes: true
+      volume_filters:
+        all: 1
       builder_cache: true
 
   - name: Create project directory
