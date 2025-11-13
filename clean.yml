@@ -39,6 +39,11 @@
       state: present
       timeout: 30
 
+  - name: Stop app with Docker Compose
+    community.docker.docker_compose_v2:
+      project_src: "{{ compose_dir }}"
+      state: absent
+
   - name: Prune everything
     community.docker.docker_prune:
       containers: true
