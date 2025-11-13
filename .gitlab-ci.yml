@@ -1,0 +1,37 @@
+stages:
+  - build
+
+docker-package:
+  image: docker:24.0.5
+  services:
+    - name: docker:dind
+      alias: docker-host
+  tags:
+    - docker
+  variables:
+    DOCKER_HOST: "unix:///runner/services/docker/docker.sock"
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_TAG'
+      changes: 
+        - deploy/*
+      when: always
+    - when: never
+  script:
+    - docker build -t dftape-service1 ./Service1
+    - docker build -t dftape-service2 ./Service2
+    - docker build -t dftape-storage ./Storage
+    - docker login --username $HARBORUSR --password $HARBORPSWD harbor.treok.eu
+    - docker tag dftape-service1 harbor.treok.eu/ex3_tp/service1
+    - docker push harbor.treok.eu/ex3_tp/service1
+    - docker tag dftape-service2 harbor.treok.eu/ex3_tp/service2
+    - docker push harbor.treok.eu/ex3_tp/service2
+    - docker tag dftape-storage harbor.treok.eu/ex3_tp/storage
+    - docker push harbor.treok.eu/ex3_tp/storage
+  after_script:
+    - docker rmi dftape-service1
+    - docker rmi dftape-service2
+    - docker rmi dftape-storage
+    
+
+
