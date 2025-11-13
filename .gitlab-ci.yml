@@ -34,7 +34,7 @@ deploy:
   image: alpine/ansible:2.18.6
   rules:
     - if: '$CI_COMMIT_TAG == "deploy"'
-  stage: build
+  stage: deploy
   variables:
     ANSIBLE_HOST_KEY_CHECKING: 'false'
     ANSIBLE_PYTHON_INTERPRRTER: /usr/bin/python3
