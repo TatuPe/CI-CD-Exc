@@ -1,0 +1,58 @@
+---
+
+- name: Configure Docker on Ubuntu
+  hosts: dockerVM
+  become: true
+  
+  vars:
+    compose_dir: /opt/compose
+
+  tasks:
+  - name: Install dependencies
+    apt:
+      name:
+        - apt-transport-https
+        - ca-certificates
+        - curl
+        - gnupg
+        - lsb-release
+      state: present
+      update_cache: yes
+
+  - name: Install Docker Engine
+    apt:
+      name:
+        - docker.io
+        - docker-compose-v2
+      state: present
+      update_cache: yes
+
+  - name: Ensure Docker is started and enabled
+    systemd:
+      name: docker
+      enabled: yes
+      state: started
+
+  - name: Wait for Docker socket to become available
+    wait_for:
+      path: /var/run/docker.sock
+      state: present
+      timeout: 30
+
+  - name: Create project directory
+    file:
+      path: "{{ compose_dir }}"
+      state: directory
+      mode: '0755'
+
+  - name: Copy Docker Compose file
+    copy:
+      src: docker-compose.yml
+      dest: "{{ compose_dir }}/docker-compose.yml"
+      mode: '0644'
+
+  - name: Deploy app with Docker Compose
+    community.docker.docker_compose_v2:
+      project_src: "{{ compose_dir }}"
+      state: present
+...
