@@ -1,7 +1,7 @@
 stages:
   - build
 
-docker-package:
+build:
   image: docker:24.0.5
   services:
     - name: docker:dind
