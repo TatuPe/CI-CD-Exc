@@ -4,8 +4,6 @@ services:
     image: harbor.treok.eu/ex3_tp/service1:latest
     environment:
       - PORT=8199
-    ports:
-      - "8199:8199"
     networks:
       - internal
 
@@ -23,11 +21,13 @@ services:
     networks:
       - internal
     volumes:
-      - storage:/data
+      - /opt/data:/data
 
 # Network configuration
 networks:
   internal:
+    external: true
+    name: projectnet
 
 # Persistent storage
 volumes:
