@@ -26,7 +26,6 @@ services:
 # Network configuration
 networks:
   internal:
-    external: true
     name: projectnet
 
 # Persistent storage
