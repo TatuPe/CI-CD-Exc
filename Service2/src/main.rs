@@ -30,7 +30,7 @@ async fn get_status() -> String {
 
     // Reports uptime in seconds, divide to hours
     // Note: Reports system uptime, which in Docker equals to app uptime.
-    let uptime = System::uptime() / 3600;
+    let uptime = System::uptime() / 60;
     let timestamp = Utc::now().format("%Y-%m-%dT%H:%M:%S.%3fZ");
 
     let disks = Disks::new_with_refreshed_list();

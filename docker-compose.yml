@@ -1,21 +1,21 @@
 # Service configuration
 services:
-  service1:
-    image: harbor.treok.eu/project_tp/service1:latest
+  service1-1:
+    image: harbor.treok.eu/project_tp/service1_1:latest
     environment:
       - PORT=8199
     networks:
       - internal
 
-  service2:
-    image: harbor.treok.eu/project_tp/service2:latest
+  service2-1:
+    image: harbor.treok.eu/project_tp/service2_1:latest
     environment:
       - PORT=3001
     networks:
       - internal
 
-  storage:
-    image: harbor.treok.eu/project_tp/storage:latest
+  storage-1:
+    image: harbor.treok.eu/project_tp/storage_1:latest
     environment:
       - PORT=3002
     networks:

@@ -5,7 +5,7 @@
   become: true
   
   vars:
-    compose_dir: /opt/server-1.0
+    compose_dir: /opt/server-1.1
 
   tasks:
   - name: Install dependencies

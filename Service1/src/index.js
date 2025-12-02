@@ -27,7 +27,7 @@ app.get("/status", async (req, res) => {
     // Create status string
     const timestamp = new Date();
     let status = timestamp.toISOString() 
-                  + ": uptime " + (process.uptime()/3600).toFixed(0) 
+                  + ": uptime " + (process.uptime()/60).toFixed(0) 
                   + " hours, free disk in root: " + free_space + " Mbytes"
 
     // POST Status to storage

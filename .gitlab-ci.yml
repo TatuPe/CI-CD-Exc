@@ -20,11 +20,11 @@ build:
     - docker build -t dftape-service2 ./Service2
     - docker build -t dftape-storage ./Storage
     - docker login --username $HARBORUSR --password $HARBORPSWD harbor.treok.eu
-    - docker tag dftape-service1 harbor.treok.eu/project_tp/service1
+    - docker tag dftape-service1 harbor.treok.eu/project_tp/service1_1
     - docker push harbor.treok.eu/project_tp/service1
-    - docker tag dftape-service2 harbor.treok.eu/project_tp/service2
+    - docker tag dftape-service2 harbor.treok.eu/project_tp/service2_1
     - docker push harbor.treok.eu/project_tp/service2
-    - docker tag dftape-storage harbor.treok.eu/project_tp/storage
+    - docker tag dftape-storage harbor.treok.eu/project_tp/storage_1
     - docker push harbor.treok.eu/project_tp/storage
   after_script:
     - docker rmi dftape-service1
@@ -48,9 +48,9 @@ test:
     - sleep 15
     - docker compose down
   after_script:
-    - docker rmi harbor.treok.eu/project_tp/service1
-    - docker rmi harbor.treok.eu/project_tp/service2
-    - docker rmi harbor.treok.eu/project_tp/storage
+    - docker rmi harbor.treok.eu/project_tp/service1_1
+    - docker rmi harbor.treok.eu/project_tp/service2_1
+    - docker rmi harbor.treok.eu/project_tp/storage_1
 
 deploy:
   image: alpine/ansible:2.18.6
