@@ -49,8 +49,6 @@ async fn main() {
         .route_layer(RequireAuthorizationLayer::<i64, User>::login())
         .route("/discard", get(discard_handler))
         .route_layer(RequireAuthorizationLayer::<i64, User>::login())
-        .route("/log", get(log_handler))
-        .route_layer(RequireAuthorizationLayer::<i64, User>::login())
         .route("/clear", get(clear_handler))
         .route_layer(RequireAuthorizationLayer::<i64, User>::login())
         .route("/login", post(login_handler))
@@ -117,7 +115,6 @@ async fn protected_handler(Extension(user): Extension<User>) -> impl IntoRespons
         "<h1>Hello, {}</h1><br />
         <button onclick=\"location.href='/switch'\" type=\"button\">Switch</button><br />
         <button onclick=\"location.href='/discard'\" type=\"button\">Discard</button><br />
-        <button onclick=\"location.href='/log'\" type=\"button\">Log</button><br />
         <button onclick=\"location.href='/clear'\" type=\"button\">Clear log</button><br />
         <button onclick=\"location.href='/logout'\" type=\"button\">logout</button>",
         user.email
@@ -161,16 +158,6 @@ async fn discard_handler() -> impl IntoResponse {
     
     let output = format!(
         "<p>Discard completed</p><br />
-        <button onclick=\"location.href='/protected'\" type=\"button\">Back to management page</button>"
-    );
-    Html(output)
-}
-
-// TODO:
-async fn log_handler() -> impl IntoResponse {
-    
-    let output = format!(
-        "<p>Switch completed</p><br />
         <button onclick=\"location.href='/protected'\" type=\"button\">Back to management page</button>"
     );
     Html(output)
