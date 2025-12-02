@@ -154,7 +154,7 @@ async fn switch_handler() -> impl IntoResponse {
 // TODO:
 async fn discard_handler() -> impl IntoResponse {
 
-    let _ = Command::new("docker").arg("compose").arg("-f").arg("/opt/server-1-0/docker-compose.yml").arg("down").spawn();
+    let _ = Command::new("docker").arg("compose").arg("-f").arg("/opt/server-1.0/docker-compose.yml").arg("down").spawn();
     
     let output = format!(
         "<p>Discard completed</p><br />
