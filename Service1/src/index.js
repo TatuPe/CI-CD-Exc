@@ -10,7 +10,7 @@ const port = process.env.PORT;
 
 app.get("/log", async (req, res) => {
   console.log("GET log");
-  const response = await fetch('http://storage:3002/log');
+  const response = await fetch('http://storage-1:3002/log');
   res.type('text');
   res.status(200).send((await response.text()));
 });
@@ -31,11 +31,11 @@ app.get("/status", async (req, res) => {
                   + " hours, free disk in root: " + free_space + " Mbytes"
 
     // POST Status to storage
-    const post = await fetch('http://storage:3002/log', {method: 'POST', body: status});
+    const post = await fetch('http://storage-1:3002/log', {method: 'POST', body: status});
     console.log("Storage: " + await post.text());
 
     // Get status from service 2
-    const response = await fetch('http://service2:3001/status');
+    const response = await fetch('http://service2-1:3001/status');
 
     // Create response
     res.type('text');
