@@ -28,7 +28,7 @@ app.get("/status", async (req, res) => {
     const timestamp = new Date();
     let status = timestamp.toISOString() 
                   + ": uptime " + (process.uptime()/60).toFixed(0) 
-                  + " hours, free disk in root: " + free_space + " Mbytes"
+                  + " minutes, free disk in root: " + free_space + " Mbytes"
 
     // POST Status to storage
     const post = await fetch('http://storage-1:3002/log', {method: 'POST', body: status});

@@ -43,7 +43,7 @@ async fn get_status() -> String {
         }
     }
     
-    let status = format!("{}: uptime {} hours, free disk in root: {} Mbytes", timestamp, uptime, space);
+    let status = format!("{}: uptime {} minutes, free disk in root: {} Mbytes", timestamp, uptime, space);
 
     let client = reqwest::Client::new();
     let res = client.post("http://storage-1:3002/log")
